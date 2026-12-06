@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone - Play Games</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: #101729;
+  border-bottom: 1px solid #26324b;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #65a8ff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: linear-gradient(135deg, #172b50, #101020, #241448);
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #b6c3dc;
+  margin-bottom: 25px;
+}
+
+.search {
+  width: min(450px, 90%);
+  padding: 15px;
+  border: 1px solid #45608d;
+  border-radius: 10px;
+  background: #101729;
+  color: white;
+  font-size: 16px;
+}
+
+.container {
+  padding: 40px 7%;
+}
+
+.container h2 {
+  margin-bottom: 25px;
+  font-size: 27px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.categories button {
+  padding: 11px 20px;
+  background: #17233a;
+  color: white;
+  border: 1px solid #344765;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background: #347be8;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.game {
+  background: #131e32;
+  border: 1px solid #283955;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.game:hover {
+  transform: translateY(-5px);
+  border-color: #579cff;
+}
+
+.thumbnail {
+  height: 145px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+  background: linear-gradient(135deg, #253e72, #48245d);
+}
+
+.game-info {
+  padding: 18px;
+}
+
+.game-info h3 {
+  margin-bottom: 9px;
+}
+
+.game-info p {
+  color: #aab8d0;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.play {
+  width: 100%;
+  padding: 12px;
+  background: #347be8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.play:hover {
+  background: #5597ff;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8999b5;
+  border-top: 1px solid #26324b;
+  margin-top: 50px;
+}
+
+#gameWindow {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #080d19;
+  z-index: 10;
+  padding: 30px;
+  text-align: center;
+}
+
+#gameWindow button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #347be8;
+  color: white;
+  margin: 10px;
+}
+
+#gameWindow h2 {
+  margin: 35px;
+}
+
+#score {
+  font-size: 35px;
+  margin: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 GAMEZONE</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#games">Games</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>PLAY YOUR FAVORITE GAMES</h1>
+  <p>Discover new games. Have fun. Play anytime.</p>
+  <input class="search" id="search"
+  placeholder="🔍 Search games..."
+  oninput="filterGames()">
+</section>
+
+<section class="container" id="games">
+
+  <h2>Explore Games</h2>
+
+  <div class="categories">
+    <button class="active" onclick="filterCategory('All',this)">All</button>
+    <button onclick="filterCategory('Action',this)">Action</button>
+    <button onclick="filterCategory('Arcade',this)">Arcade</button>
+    <button onclick="filterCategory('Racing',this)">Racing</button>
+    <button onclick="filterCategory('Horror',this)">Horror</button>
+  </div>
+
+  <div class="games">
+
+    <div class="game" data-category="Arcade">
+      <div class="thumbnail">⚡</div>
+      <div class="game-info">
+        <h3>Click Rush</h3>
+        <p>Test how fast you can click!</p>
+        <button class="play" onclick="openGame()">PLAY NOW</button>
+      </div>
+    </div>
+
+    <div class="game" data-category="Action">
+      <div class="thumbnail">🧟</div>
+      <div class="game-info">
+        <h3>Zombie World</h3>
+        <p>Survive the zombie apocalypse.</p>
+        <button class="play" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+    <div class="game" data-category="Racing">
+      <div class="thumbnail">🏎️</div>
+      <div class="game-info">
+        <h3>Street Racing</h3>
+        <p>Become the fastest driver.</p>
+        <button class="play" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+    <div class="game" data-category="Horror">
+      <div class="thumbnail">👻</div>
+      <div class="game-info">
+        <h3>Dark House</h3>
+        <p>Can you escape the darkness?</p>
+        <button class="play" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="gameWindow">
+  <button onclick="closeGame()">✕ EXIT GAME</button>
+  <h2>⚡ CLICK RUSH</h2>
+  <p>Click as many times as possible in 10 seconds!</p>
+  <div id="score">Score: 0</div>
+  <h3 id="timer">Time: 10</h3>
+  <button id="clickButton" onclick="addScore()" disabled>
+    CLICK ME!
+  </button>
+  <br>
+  <button onclick="startGame()">START GAME</button>
+</div>
+
+<footer>
+  © 2026 GAMEZONE | Made for gamers 🎮
+</footer>
+
+<script>
+let category = "All";
+let score = 0;
+let time = 10;
+let playing = false;
+let countdown;
+
+function filterGames() {
+  const search = document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll(".game").forEach(game => {
+    const name = game.querySelector("h3").textContent.toLowerCase();
+    const matchesCategory = category === "All" ||
+      game.dataset.category === category;
+    game.style.display =
+      name.includes(search) && matchesCategory ? "block" : "none";
+  });
+}
+
+function filterCategory(selected, button) {
+  category = selected;
+  document.querySelectorAll(".categories button").forEach(btn =>
+    btn.classList.remove("active")
+  );
+  button.classList.add("active");
+  filterGames();
+}
+
+function comingSoon() {
+  alert("This game is coming soon!");
+}
+
+function openGame() {
+  document.getElementById("gameWindow").style.display = "block";
+}
+
+function closeGame() {
+  clearInterval(countdown);
+  playing = false;
+  document.getElementById("gameWindow").style.display = "none";
+}
+
+function startGame() {
+  clearInterval(countdown);
+  score = 0;
+  time = 10;
+  playing = true;
+
+  document.getElementById("score").textContent = "Score: 0";
+  document.getElementById("timer").textContent = "Time: 10";
+  document.getElementById("clickButton").disabled = false;
+
+  countdown = setInterval(() => {
+    time--;
+    document.getElementById("timer").textContent = "Time: " + time;
+
+    if (time <= 0) {
+      clearInterval(countdown);
+      playing = false;
+      document.getElementById("clickButton").disabled = true;
+      alert("Game over! Your score: " + score);
+    }
+  }, 1000);
+}
+
+function addScore() {
+  if (!playing) return;
+  score++;
+  document.getElementById("score").textContent = "Score: " + score;
+}
+</script>
+
+</body>
+</html>
